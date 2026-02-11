@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EatFish - Grow to Win!</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #001e36;
+            /* Fallback */
+            background-image: url('assets/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+            /* Let clicks pass through to canvas when playing */
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 30, 54, 0.85);
+            /* Slightly transparent dark blue */
+            backdrop-filter: blur(5px);
+            color: white;
+            pointer-events: auto;
+            /* Re-enable clicks for buttons */
+            transition: opacity 0.3s ease;
+        }
+
+        .screen.hidden {
+            display: none !important;
+            /* Ensure hidden screens are gone */
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .screen.active {
+            display: flex !important;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #4fc3f7, #0288d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(2, 136, 209, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #b3e5fc;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(180deg, #29b6f6, #0288d1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 191, 255, 0.5);
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 191, 255, 0.6);
+            background: linear-gradient(180deg, #4fc3f7, #039be5);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px black;
+            pointer-events: none;
+        }
+
+        #hud.hidden {
+            display: none;
+        }
+
+        #hud span {
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="ui-layer">
+        <div id="start-screen" class="screen active">
+            <h1>Fishy!</h1>
+            <p>Control the fish with your mouse/touch or WASD/Arrow keys.</p>
+            <p>Eat smaller fish to grow.</p>
+            <p>Avoid larger fish!</p>
+            <p>Collect powerups to grow faster!</p>
+            <button id="start-btn">Start Game</button>
+        </div>
+        <div id="game-over-screen" class="screen hidden">
+            <h1>Game Over</h1>
+            <p>You were eaten!</p>
+            <p>Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">Try Again</button>
+        </div>
+        <div id="win-screen" class="screen hidden">
+            <h1>You Won!</h1>
+            <p>You are the king of the ocean!</p>
+            <p>Score: <span id="win-score">0</span></p>
+            <button id="play-again-btn">Play Again</button>
+        </div>
+        <div id="hud" class="hidden">
+            <span>Score: <span id="score">0</span></span>
+            <span>Size: <span id="size">10</span></span>
+        </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <script src="js/utils.js"></script>
+    <script src="js/entity.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/powerup.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/game.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
